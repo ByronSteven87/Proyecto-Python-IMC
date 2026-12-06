@@ -1,30 +1,39 @@
-# Reto semanal 2 - Fundamentos de Python
+# Reto semanal 3 - Fundamentos de Python
 # Proyecto: Calculadora de IMC
-# Programa que solicita datos y calcula el IMC.
+# Programa que captura, formatea y presenta los datos
+# del usuario junto con su índice de masa corporal.
 
 # Mensaje de bienvenida
-print("¡Bienvenido a la calculadora de IMC!")
+print("========================================")
+print("       CALCULADORA DE IMC")
+print("========================================")
 
-# Entrada de datos del usuario
-nombre = input("Ingrese su nombre: ")
-apellido_paterno = input("Ingrese su apellido paterno: ")
-apellido_materno = input("Ingrese su apellido materno: ")
+# Captura y formato de nombres y apellidos
+nombre = input("Ingrese su nombre: ").strip().title()
+apellido_paterno = input("Ingrese su apellido paterno: ").strip().title()
+apellido_materno = input("Ingrese su apellido materno: ").strip().title()
 
-# Conversion de tipos de datos
+# Captura y conversión de datos numéricos
 edad = int(input("Ingrese su edad en años: "))
 peso = float(input("Ingrese su peso en kg: "))
 estatura = float(input("Ingrese su estatura en metros: "))
 
-# Calculo del indice de masa corporal
+# Cálculo del índice de masa corporal
 imc = peso / (estatura ** 2)
 
-# Presentacion de resultados
-print("\n--- RESULTADOS ---")
-print("Nombre:", nombre, apellido_paterno, apellido_materno)
-print("Edad:", edad, "años")
-print("Peso:", peso, "kg")
-print("Estatura:", estatura, "m")
-print("IMC:", round(imc, 2), "kg/m²")
-
-# Mensaje de despedida
-print("Gracias por utilizar la calculadora de IMC.")
+# Presentación de resultados mediante una f-string
+print(f"""
+========================================
+          RESULTADOS DEL IMC
+========================================
+Nombre:           {nombre}
+Apellido paterno: {apellido_paterno}
+Apellido materno: {apellido_materno}
+Edad:             {edad} años
+Peso:             {peso:.2f} kg
+Estatura:         {estatura:.2f} m
+IMC final:        {imc:.2f} kg/m²
+========================================
+Gracias por utilizar la calculadora.
+========================================
+""")
